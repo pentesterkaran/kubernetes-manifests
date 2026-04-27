@@ -1,0 +1,15 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: notesapp-service
+  namespace: notesapp
+
+spec:
+  selector:
+    app: jango-notes-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+      nodePort: 31009
+  type: NodePort

@@ -1,0 +1,19 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: echo-job
+  namespace: nginx
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      name: busybox-pod
+      labels:
+        app: busbybox-task
+    spec:    
+      containers:
+        - name: busybox
+          image: busybox:latest
+          command: ["sh","-c","echo 'Hello bachoo from PW' && sleep 20"]
+      restartPolicy: Never

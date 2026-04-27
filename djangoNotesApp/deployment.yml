@@ -1,0 +1,23 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notesapp-deployment
+  namespace: notesapp
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jango-notes-app
+  template:
+    metadata:
+      name: notesapp-pod
+      labels:
+        app: jango-notes-app
+    spec:
+      containers:
+        - name: notes-container
+          image: deploykarle/django-notesapp
+          ports:
+            - containerPort: 8000
+      restartPolicy: Always
